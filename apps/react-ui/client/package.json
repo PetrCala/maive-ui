@@ -1,6 +1,6 @@
 {
   "name": "client",
-  "version": "0.9.12-0",
+  "version": "0.9.12-1",
   "maiveTag": "0.5.0",
   "private": true,
   "type": "commonjs",
