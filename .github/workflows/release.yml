@@ -145,6 +145,9 @@ jobs:
         with:
           context: ${{ format('./apps/{0}', matrix.service) }}
           push: true
+          # Lambda rejects an image index; without these, buildx on Docker 29 pushes one with attestations.
+          provenance: false
+          sbom: false
           tags: ${{ secrets.AWS_ACCOUNT_ID }}.dkr.ecr.${{ secrets.AWS_REGION }}.amazonaws.com/${{ env.PROJECT_NAME }}-${{ matrix.service }}:${{ needs.bumpVersion.outputs.COMMIT_HASH_SHORT }}
           build-args: |
             PROJECT_NAME=${{ env.PROJECT_NAME }}
