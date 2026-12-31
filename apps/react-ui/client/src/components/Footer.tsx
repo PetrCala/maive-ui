@@ -25,6 +25,11 @@ type FooterProps = {
   className?: string;
 };
 
+// One copyright/credit item. The leading bullet is 1.25rem wide, the same
+// distance the row is pulled left by (`sm:-ml-5` in the footer below).
+const FOOTER_CREDIT_CLASSES =
+  "whitespace-nowrap sm:before:inline-block sm:before:w-5 sm:before:text-center sm:before:text-gray-500 sm:before:content-['•'] dark:sm:before:text-gray-400";
+
 const FooterLinkItemContents = ({
   icon,
   text,
@@ -311,23 +316,42 @@ const Footer = ({ className = "" }: FooterProps) => {
       <footer
         className={`bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 py-6 px-4 sm:px-6 border-t border-gray-200 dark:border-gray-700 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between transition-colors duration-200 ${className}`}
       >
-        {/* Copyright */}
-        <div className="text-sm text-center sm:text-left">
-          {"© "}
-          <InvisibleLink href={CONST.LINKS.INSTITUTION_URL}>
-            {CONST.INSTITUTION_NAME}
-          </InvisibleLink>{" "}
-          {currentYear === "2025" ? "2025" : `2025-${currentYear}`}
-          <span className="text-gray-500 dark:text-gray-400 ml-2">
-            • Created by{" "}
-            <InvisibleLink href={CONST.LINKS.CREATOR_URL}>
-              {CONST.CREATOR}
-            </InvisibleLink>
-          </span>
+        {/* Copyright and credits. Stacked on a phone; from `sm` up the items
+            sit in a row that wraps only between items. Every item starts with
+            its own bullet and the row is pulled left by the bullet's width, so
+            the bullet that opens a line lands outside this clipping wrapper
+            and a wrapped line never begins or ends with a stray separator. */}
+        <div className="text-sm sm:min-w-min sm:overflow-hidden sm:p-1 sm:-m-1">
+          <div className="flex flex-col items-center gap-y-1 sm:-ml-5 sm:flex-row sm:flex-wrap">
+            <span className={FOOTER_CREDIT_CLASSES}>
+              {"© "}
+              <InvisibleLink href={CONST.LINKS.INSTITUTION_URL}>
+                {CONST.INSTITUTION_NAME}
+              </InvisibleLink>{" "}
+              {currentYear === "2025" ? "2025" : `2025-${currentYear}`}
+            </span>
+            <span
+              className={`${FOOTER_CREDIT_CLASSES} text-gray-500 dark:text-gray-400`}
+            >
+              {"Created by "}
+              <InvisibleLink href={CONST.LINKS.CREATOR_URL}>
+                {CONST.CREATOR}
+              </InvisibleLink>
+            </span>
+            <span
+              className={`${FOOTER_CREDIT_CLASSES} text-gray-500 dark:text-gray-400`}
+            >
+              {"Idea and project lead: "}
+              <InvisibleLink href={CONST.LINKS.PROJECT_LEAD_URL}>
+                {CONST.PROJECT_LEAD}
+              </InvisibleLink>
+            </span>
+          </div>
         </div>
 
-        {/* Links */}
-        <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-sm">
+        {/* Links. They hold their width from `lg` up, so the credits wrap
+            before a link is pushed onto a second line. */}
+        <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-sm lg:shrink-0">
           <FooterButtonLinkItem
             onClick={handleCitationClick}
             icon={<FaFileAlt />}

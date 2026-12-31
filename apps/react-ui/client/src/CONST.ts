@@ -13,6 +13,7 @@ const CONST = {
 
   CREATOR: "Petr Čala",
   CREATOR_EMAIL: "61505008@fsv.cuni.cz",
+  PROJECT_LEAD: "Tomáš Havránek",
   INSTITUTION_NAME: "Charles University",
 
   GITHUB: {
@@ -80,6 +81,7 @@ const CONST = {
     },
     APPLICATIONS_URL: "https://meta-analysis.cz/",
     CREATOR_URL: `https://github.com/${GH_OWNER}`,
+    PROJECT_LEAD_URL: "https://www.tomashavranek.cz/",
     CONTACT_WEBSITE_URL: "https://irsova.com/",
     INSTITUTION_URL: "https://ies.fsv.cuni.cz/en",
   },
