@@ -125,4 +125,18 @@ describe("Footer", () => {
       CONST.LINKS.PUBLIC_API.DOCS_ROUTE,
     );
   });
+
+  it("credits the creator and the project lead", () => {
+    render(<Footer />);
+
+    expect(screen.getByText(/Created by/)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: CONST.CREATOR })).toHaveAttribute(
+      "href",
+      CONST.LINKS.CREATOR_URL,
+    );
+    expect(screen.getByText(/Idea and project lead:/)).toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: CONST.PROJECT_LEAD }),
+    ).toHaveAttribute("href", CONST.LINKS.PROJECT_LEAD_URL);
+  });
 });

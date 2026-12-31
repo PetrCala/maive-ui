@@ -362,7 +362,7 @@ The app uses centralized constants for all static values:
 
 **`CONST.ts`** - Immutable application constants:
 
-- App metadata (name, creator, institution)
+- App metadata (name, creator, project lead, institution)
 - External links (MAIVE website, GitHub, documentation)
 - GitHub repository configuration for reproducibility
 - Enum-like values (model types, methods, alert types)
